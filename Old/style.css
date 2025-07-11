@@ -1,0 +1,81 @@
+header {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #e7dde3;
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  color: white;
+  z-index: 1000;
+}
+
+.logo img {
+  height: 60px;
+  /* largeur automatique */
+}
+
+nav {
+  flex-grow: 1; /* prend tout l'espace restant */
+  margin-left: 20px; /* petit espace entre logo et menu */
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0; padding: 0;
+  height: 40px; /* pour que les liens aient la même hauteur que le logo */
+}
+
+nav ul li {
+  flex: 1; /* chaque onglet prend la même largeur */
+  display: flex; /* pour centrer le lien */
+  justify-content: center;
+  align-items: center;
+}
+
+nav ul li a {
+  color: #b6aacf;
+  text-decoration: none;
+  font-weight: bold;
+  width: 100%; /* lien remplit toute la largeur de son li */
+  text-align: center;
+  padding: 10px 0;
+  display: block;
+}
+
+nav ul li a:hover {
+  background-color: rgba(0, 0, 0, 0.05); /* léger voile gris */
+}
+
+nav ul li a:active {
+  background-color: rgba(0, 0, 0, 0.1); /* effet "pressé" discret */
+}
+
+footer {
+  background-color: #e7dde3;
+  color: white;
+  padding: 20px 30px;
+  margin-top: 60px;
+  font-size: 14px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+}
+
+.footer-links a {
+  color: #b6aacf;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
