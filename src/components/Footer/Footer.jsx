@@ -7,7 +7,7 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="footer-left">
-        <img src="/public/logo.png" alt="Logo Ithar" className="footer-logo" />
+        <img src="/logo.png" alt="Logo Ithar" className="footer-logo" />
         <span className="footer-brand">Ithar</span>
       </div>
 

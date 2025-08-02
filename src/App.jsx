@@ -1,12 +1,12 @@
 import { Routes, Route } from 'react-router-dom';
 import HomePage from './pages/HomePage/HomePage';
-import ContactPage from './pages/ContactPage';
-import CVPage from './pages/creation/CVPage';
-import SocialPage from './pages/creation/SocialMediaPage';
-import PosterPage from './pages/creation/PosterPage';
-import PresentationPage from './pages/creation/PresentationPage';
+import ContactPage from './pages/ContactPage/ContactPage';
+import CVPage from './pages/CreationPage/creation/CVPage';
+import SocialPage from './pages/CreationPage/creation/SocialMediaPage';
+import PosterPage from './pages/CreationPage/creation/PosterPage';
+import PresentationPage from './pages/CreationPage/creation/PresentationPage';
 import Header from './components/Header/Header';
-import Footer from './components/Footer';
+import Footer from './components/Footer/Footer';
 
 function App() {
   return (

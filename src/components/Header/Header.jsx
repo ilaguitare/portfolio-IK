@@ -17,10 +17,10 @@ const Header = () => {
   }, []);
 
   const creationPages = [
-    { name: 'CV', path: '/cv' },
-    { name: 'Réseaux Sociaux', path: '/social-media' },
-    { name: 'Posters', path: '/posters' },
-    { name: 'Présentations', path: '/presentations' }
+    { name: 'CV', path: '/creation/cv' },
+    { name: 'Réseaux Sociaux', path: '/creation/social' },
+    { name: 'Posters', path: '/creation/poster' },
+    { name: 'Présentations', path: '/creation/presentation' }
   ];
 
   const mainNavItems = [
@@ -59,7 +59,7 @@ const Header = () => {
           
           {/* Logo */}
           <Link to="/" className="header-logo flex items-center gap-2" onClick={closeMenu}>
-            <img src="/public/logo.png" alt="Logo Ithar" className="footer-logo" />
+            <img src="/logo.png" alt="Logo Ithar" className="footer-logo" />
             <span className="footer-brand">Ithar</span>
           </Link>
 
