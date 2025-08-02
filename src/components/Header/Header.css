@@ -1,0 +1,213 @@
+/* Header.css - Couleurs personnalisées */
+
+:root {
+  /* Couleurs du logo */
+  --primary-pink: #E8B4CB;
+  --secondary-pink: #F4C2C2;
+  --primary-purple: #B19CD9;
+  --secondary-purple: #A78BFA;
+  --primary-blue: #8BB5E8;
+  --secondary-blue: #93C5FD;
+  --accent-light: #F8F4F0;
+  --neutral-light: #F5F2F0;
+  
+  /* Tons sombres pour contraste */
+  --dark-bg: #2A1A2E;
+  --darker-bg: #1A1A2E;
+  --text-light: #F0EDE8;
+  --text-muted: #D1C7BD;
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.5s ease;
+  background: transparent;
+}
+
+.header.scrolled {
+  background: rgba(42, 26, 46, 0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(177, 156, 217, 0.3);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.3);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+/* Logo */
+.header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: transform 0.3s ease;
+}
+
+.header-logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.logo-text {
+  margin-left: 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-light);
+}
+
+/* Desktop Navigation */
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-item-wrapper {
+  position: relative;
+}
+
+.header-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.header-link:hover {
+  color: var(--text-light);
+  background: rgba(177, 156, 217, 0.2);
+}
+
+.header-link.active {
+  color: var(--primary-purple);
+  background: rgba(177, 156, 217, 0.1);
+}
+
+.dropdown-trigger {
+  cursor: pointer;
+}
+
+.dropdown-arrow {
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.dropdown-container:hover .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 8px;
+  width: 240px;
+  background: rgba(30, 41, 59, 0.95);
+  backdrop-filter: blur(16px);
+  border-radius: 12px;
+  border: 1px solid rgba(71, 85, 105, 0.5);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: all 0.3s ease;
+}
+
+.dropdown-menu.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-link {
+  display: block;
+  padding: 12px 16px;
+  color: #cbd5e1;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.dropdown-link:hover {
+  color: white;
+  background: rgba(71, 85, 105, 0.5);
+}
+
+.dropdown-link.active {
+  color: #a855f7;
+  background: rgba(168, 85, 247, 0.1);
+}
+
+/* CTA Button */
+.header-cta {
+  margin-left: 16px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(177, 156, 217, 0.3);
+}
+
+.header-cta:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 24px rgba(177, 156, 217, 0.4);
+  background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+}
+
+/* Mobile Menu Button */
+.mobile-menu-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  width: 24px;
+  height: 18px;
+  position: relative;
+}
+
+.hamburger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: #cbd5e1;
+  border-radius: 1px;
+  transition: all 0.3s ease
+}
