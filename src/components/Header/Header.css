@@ -45,10 +45,11 @@
   height: 80px;
 }
 
-/* Logo */
+/* Logo - Option 1 : Style amélioré avec glassmorphisme */
 .header-logo {
   display: flex;
   align-items: center;
+  gap: 12px;
   text-decoration: none;
   transition: transform 0.3s ease;
 }
@@ -57,24 +58,38 @@
   transform: scale(1.05);
 }
 
-.logo-icon {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(135deg, var(--primary-purple), var(--primary-pink));
+.header-logo-img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
   border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-weight: 700;
-  font-size: 18px;
+  padding: 6px;
+  background: linear-gradient(135deg, 
+    rgba(177, 156, 217, 0.3) 0%, 
+    rgba(232, 180, 203, 0.3) 50%, 
+    rgba(139, 181, 232, 0.3) 100%);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(177, 156, 217, 0.3);
+  transition: all 0.3s ease;
 }
 
-.logo-text {
-  margin-left: 12px;
-  font-size: 20px;
+.header-logo-img:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(177, 156, 217, 0.4);
+}
+
+.header-brand {
+  font-size: 22px;
   font-weight: 700;
   color: var(--text-light);
+  text-shadow: 0 2px 10px rgba(177, 156, 217, 0.3);
+  transition: all 0.3s ease;
+}
+
+.header-logo:hover .header-brand {
+  color: var(--primary-purple);
+  text-shadow: 0 2px 15px rgba(177, 156, 217, 0.5);
 }
 
 /* Desktop Navigation */
@@ -193,6 +208,7 @@
   border: none;
   cursor: pointer;
   padding: 8px;
+  z-index: 1001;
 }
 
 .hamburger {
@@ -207,7 +223,164 @@
   display: block;
   height: 2px;
   width: 100%;
-  background: #cbd5e1;
+  background: var(--text-muted);
   border-radius: 1px;
-  transition: all 0.3s ease
+  transition: all 0.3s ease;
+  margin-bottom: 4px;
+}
+
+.hamburger span:last-child {
+  margin-bottom: 0;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  background: rgba(42, 26, 46, 0.98);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(177, 156, 217, 0.3);
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 999;
+}
+
+.mobile-menu.open {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-menu-content {
+  padding: 20px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.mobile-menu-item {
+  margin-bottom: 8px;
+}
+
+.mobile-menu-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(177, 156, 217, 0.1);
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.mobile-menu-link:hover,
+.mobile-menu-link.active {
+  color: var(--primary-purple);
+}
+
+.mobile-dropdown {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: rgba(177, 156, 217, 0.05);
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.mobile-dropdown.show {
+  max-height: 300px;
+  padding: 12px 0;
+}
+
+.mobile-dropdown-link {
+  display: block;
+  padding: 12px 20px;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.mobile-dropdown-link:hover,
+.mobile-dropdown-link.active {
+  color: var(--primary-purple);
+  background: rgba(177, 156, 217, 0.1);
+}
+
+.dropdown-arrow.open {
+  transform: rotate(180deg);
+}
+
+/* Header Spacer */
+.header-spacer {
+  height: 80px;
+}
+
+/* Responsive Design */
+.desktop-only {
+  display: flex;
+}
+
+.mobile-only {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+  
+  .mobile-only {
+    display: block;
+  }
+  
+  .header-container {
+    padding: 0 16px;
+  }
+  
+  .header-brand {
+    font-size: 18px;
+  }
+  
+  .header-logo-img,
+  .header-logo-placeholder {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-container {
+    height: 70px;
+  }
+  
+  .header-spacer {
+    height: 70px;
+  }
+  
+  .mobile-menu {
+    top: 70px;
+  }
 }

@@ -57,10 +57,10 @@ const Header = () => {
       <nav className={`header ${isScrolled ? 'scrolled' : ''}`}>
         <div className="header-container">
           
-          {/* Logo */}
-          <Link to="/" className="header-logo flex items-center gap-2" onClick={closeMenu}>
-            <img src="/logo.png" alt="Logo Ithar" className="footer-logo" />
-            <span className="footer-brand">Ithar</span>
+          {/* Logo - Option 1 : Votre logo avec style amélioré */}
+          <Link to="/" className="header-logo" onClick={closeMenu}>
+            <img src="/logo.png" alt="Logo Ithar" className="header-logo-img" />
+            <span className="header-brand">Ithar</span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -174,7 +174,6 @@ const Header = () => {
                 )}
               </div>
             ))}
-            
           </div>
         </div>
       </nav>

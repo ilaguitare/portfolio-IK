@@ -32,8 +32,8 @@ const HomePage = () => {
   ];
 
   const stats = [
-    { number: "50+", label: "Projets Créés" },
-    { number: "25+", label: "Clients Satisfaits" },
+    { number: "20+", label: "Projets Créés" },
+    { number: "10+", label: "Clients Satisfaits" },
     { number: "3", label: "Années d'Expérience" }
   ];
 
